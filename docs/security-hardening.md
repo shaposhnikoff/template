@@ -247,7 +247,7 @@ Rules of thumb:
 
 | Scale | Tool |
 | --- | --- |
-| One repo, quickly | `./hardening/apply-hardening.sh OWNER/REPO` (dry run), then `--apply` |
+| One repo, quickly | `./hardening/apply-hardening.sh OWNER/REPO` (dry run), then `--apply`; add `--codeql-default` for repos without a CodeQL workflow |
 | Many repos, as code | [`hardening/terraform`](../hardening/terraform) with `integrations/github` |
 | Whole organisation | **Organisation rulesets** targeting repos by name/property, **security configurations** (Settings → Advanced Security → Configurations) and an org-level `.github` repository for community files and workflow templates |
 
@@ -263,7 +263,8 @@ workflows that use tags. `apply-hardening.sh` therefore:
 | Setting | How it is decided |
 | --- | --- |
 | Required status checks | GitHub Actions check runs on the latest PR, minus housekeeping jobs; override with `--checks "build,test"` |
-| CodeQL merge gate | Added only if the repository already has CodeQL results |
+| CodeQL default setup (`--codeql-default`) | Enabled with the extended query suite unless a workflow already runs CodeQL; the script waits up to 5 minutes for the first analysis |
+| CodeQL merge gate | Added only if the repository has CodeQL results (existing, or from `--codeql-default`) |
 | SHA pinning required | Only if every `uses:` in the target workflows is pinned to a full SHA; otherwise the unpinned refs are listed (pin them with `pinact` or `ratchet`, then re-run) |
 | Actions allow-list | This template's actions plus every third-party action the target already uses |
 | Unavailable features | Skipped with a warning and listed in the summary |

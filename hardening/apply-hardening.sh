@@ -22,6 +22,10 @@
 #   --approvals N        Required approving reviews (default: 1).
 #   --no-signed-commits  Do not require signed commits on the default branch.
 #   --no-rulesets        Skip rulesets.
+#   --codeql-default     Enable CodeQL default setup (extended query suite),
+#                        wait up to 5 min for the first analysis, then add the
+#                        code scanning merge gate. Skipped if the repository
+#                        already runs CodeQL from a workflow (advanced setup).
 #
 # Requirements: gh (authenticated with admin rights on the repo), jq.
 
@@ -39,6 +43,7 @@ CHECKS_SET=false
 APPROVALS=1
 SIGNED_COMMITS=true
 RULESETS=true
+CODEQL_DEFAULT=false
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --apply) DRY_RUN=false ;;
@@ -46,6 +51,7 @@ while [[ $# -gt 0 ]]; do
     --approvals) APPROVALS="${2:?}"; shift ;;
     --no-signed-commits) SIGNED_COMMITS=false ;;
     --no-rulesets) RULESETS=false ;;
+    --codeql-default) CODEQL_DEFAULT=true ;;
     -h|--help) usage ;;
     *) echo "Unknown option: $1" >&2; usage ;;
   esac
@@ -81,6 +87,7 @@ warn() { printf '\033[1;33m  ! %s\033[0m\n' "$*"; }
 # Runs a mutating API call. Failures are reported and recorded, not fatal.
 step() {
   local desc="$1" method="$2" path="$3"; shift 3
+  STEP_OK=false
   if ${DRY_RUN}; then
     info "[dry-run] ${method} ${path}"
     APPLIED+=("${desc} (dry run)")
@@ -89,6 +96,7 @@ step() {
   local err
   if err="$(gh api -X "${method}" -H "X-GitHub-Api-Version: 2022-11-28" "${path}" "$@" 2>&1 >/dev/null)"; then
     info "ok"
+    STEP_OK=true
     APPLIED+=("${desc}")
   else
     warn "skipped: ${err#gh: }"
@@ -177,13 +185,47 @@ log "Dependabot alerts and security updates"
 step "Dependabot alerts" PUT "repos/${REPO}/vulnerability-alerts"
 step "Dependabot security updates" PUT "repos/${REPO}/automated-security-fixes"
 
-# --- 4. Private vulnerability reporting -------------------------------------
+# --- 4. CodeQL default setup (optional) -------------------------------------
+if ${CODEQL_DEFAULT}; then
+  log "CodeQL default setup (query suite: extended)"
+  if grep -q '^github/codeql-action/analyze@' <<<"${uses_refs}"; then
+    warn "skipped: a workflow already runs CodeQL (advanced setup); default setup would reject its results"
+    SKIPPED+=("CodeQL default setup: advanced setup workflow present")
+  else
+    current="$(get "repos/${REPO}/code-scanning/default-setup" --jq .state)"
+    info "current state: ${current:-unknown}"
+    if [[ "${current}" == "configured" ]]; then
+      info "already configured"
+      APPLIED+=("CodeQL default setup (already configured)")
+    else
+      step "CodeQL default setup" PATCH "repos/${REPO}/code-scanning/default-setup" \
+        -f state=configured -f query_suite=extended
+      if ${STEP_OK} && ! ${has_codeql}; then
+        printf '    waiting for the first CodeQL analysis'
+        for _ in $(seq 1 15); do
+          sleep 20
+          printf '.'
+          n="$(get "repos/${REPO}/code-scanning/analyses?tool_name=CodeQL&per_page=1" --jq 'length')"
+          if [[ "${n}" =~ ^[1-9] ]]; then has_codeql=true; break; fi
+        done
+        echo
+        if ${has_codeql}; then
+          info "first analysis is in: the code scanning merge gate will be added"
+        else
+          warn "no analysis yet: re-run the script later to add the code scanning merge gate"
+        fi
+      fi
+    fi
+  fi
+fi
+
+# --- 5. Private vulnerability reporting -------------------------------------
 if [[ "${visibility}" == "public" ]]; then
   log "Private vulnerability reporting"
   step "private vulnerability reporting" PUT "repos/${REPO}/private-vulnerability-reporting"
 fi
 
-# --- 5. GitHub Actions -------------------------------------------------------
+# --- 6. GitHub Actions -------------------------------------------------------
 log "Actions: read-only GITHUB_TOKEN, Actions cannot approve PRs"
 step "workflow token permissions" PUT "repos/${REPO}/actions/permissions/workflow" \
   -f default_workflow_permissions=read -F can_approve_pull_request_reviews=false
@@ -213,7 +255,7 @@ if [[ "${visibility}" == "public" ]]; then
     -f approval_policy=first_time_contributors
 fi
 
-# --- 6. Labels ---------------------------------------------------------------
+# --- 7. Labels ---------------------------------------------------------------
 log "Labels"
 labels_ok=0
 while IFS='|' read -r name color desc; do
@@ -240,7 +282,7 @@ LABELS
 info "${labels_ok} labels$(${DRY_RUN} && echo ' (dry run)')"
 APPLIED+=("labels")
 
-# --- 7. Rulesets -------------------------------------------------------------
+# --- 8. Rulesets -------------------------------------------------------------
 if ${RULESETS}; then
   if ${CHECKS_SET}; then
     checks="$(tr ',' '\n' <<<"${CHECKS_OVERRIDE}" | sed 's/^ *//;s/ *$//' | grep . || true)"
@@ -309,7 +351,7 @@ fi
 cat <<'EOF'
 
     Not covered by this script:
-    - CodeQL: keep .github/workflows/codeql.yml (advanced) or enable Default
-      setup in Settings → Advanced Security, not both.
+    - CodeQL: use --codeql-default (default setup) OR a codeql.yml workflow
+      (advanced setup), not both.
     - Discussions categories, "Template repository" checkbox.
 EOF

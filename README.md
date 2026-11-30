@@ -25,6 +25,7 @@ all to other repositories.
    ./hardening/apply-hardening.sh OWNER/REPO          # dry run: read the plan
    ./hardening/apply-hardening.sh OWNER/REPO --apply
    ./hardening/apply-hardening.sh OWNER/REPO --apply --checks "build,test"
+   ./hardening/apply-hardening.sh OWNER/REPO --apply --codeql-default   # CodeQL without a workflow
    ```
 
    The script adapts required checks, the CodeQL gate and SHA pinning to the
