@@ -22,9 +22,15 @@ all to other repositories.
 3. Apply the security baseline:
 
    ```bash
-   ./hardening/apply-hardening.sh OWNER/REPO          # dry run
+   ./hardening/apply-hardening.sh OWNER/REPO          # dry run: read the plan
    ./hardening/apply-hardening.sh OWNER/REPO --apply
+   ./hardening/apply-hardening.sh OWNER/REPO --apply --checks "build,test"
    ```
+
+   The script adapts required checks, the CodeQL gate and SHA pinning to the
+   target repository and skips features its plan lacks; see
+   [what it adapts](docs/security-hardening.md#what-the-script-adapts-per-repository)
+   and [private repositories](docs/security-hardening.md#private-repositories).
 
 ## File map
 

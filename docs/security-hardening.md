@@ -254,6 +254,38 @@ Rules of thumb:
 Custom repository properties (e.g. `tier: critical`) let organisation
 rulesets apply stricter rules to some repositories only.
 
+### What the script adapts per repository
+
+Applying another repository's ruleset verbatim is dangerous: required checks
+that never run block every pull request, and requiring SHA pinning stops
+workflows that use tags. `apply-hardening.sh` therefore:
+
+| Setting | How it is decided |
+| --- | --- |
+| Required status checks | GitHub Actions check runs on the latest PR, minus housekeeping jobs; override with `--checks "build,test"` |
+| CodeQL merge gate | Added only if the repository already has CodeQL results |
+| SHA pinning required | Only if every `uses:` in the target workflows is pinned to a full SHA; otherwise the unpinned refs are listed (pin them with `pinact` or `ratchet`, then re-run) |
+| Actions allow-list | This template's actions plus every third-party action the target already uses |
+| Unavailable features | Skipped with a warning and listed in the summary |
+
+Always run the dry run first and read the plan. Re-running updates existing
+rulesets by name, so it also repairs a ruleset applied with wrong values.
+
+### Private repositories
+
+| Feature | Public repo | Private, personal account | Private, organisation |
+| --- | --- | --- | --- |
+| Rulesets / branch protection | free | GitHub Pro | GitHub Team |
+| Secret scanning, push protection | free | not available | GitHub Secret Protection |
+| CodeQL, code scanning upload (SARIF), dependency review | free | not available | GitHub Code Security |
+| Dependabot alerts and updates | free | free | free |
+| Actions permissions, SHA pinning | free | free | free |
+
+For private repositories without these licences, do not copy `codeql.yml`,
+`zizmor.yml` (SARIF upload), `scorecard.yml` and `dependency-review.yml`:
+they will fail. Free substitutes: run `gitleaks` or `trufflehog` for secrets,
+and `zizmor` with `advanced-security: false` (findings shown as annotations).
+
 ## 12. Checklist
 
 - [ ] Ruleset on default branch: PR, approvals, code owners, signed commits,
