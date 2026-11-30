@@ -10,7 +10,7 @@ required pipelines, code/secret/dependency scanning and scripts to apply it
 all to other repositories.
 
 - Repository security best practices: **[docs/security-hardening.md](docs/security-hardening.md)**
-- Apply the baseline to a repo: [`hardening/`](hardening)
+- Apply the baseline to a repo: [`hardening/`](hardening) ([full guide](hardening/README.md))
 - Security report with tables and charts: [`hardening/security-report.sh`](hardening/security-report.sh)
 - Files that only work in other repos (org `.github`, profiles, Pages): [`examples/`](examples)
 

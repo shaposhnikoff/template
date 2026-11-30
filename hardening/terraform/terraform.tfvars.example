@@ -1,12 +1,22 @@
 owner = "shaposhnikoff"
 
 repositories = {
-  template = {}
+  # This template: all checks exist, CodeQL runs, all actions are pinned.
+  template = {
+    required_checks     = ["actionlint", "yamllint", "markdownlint", "zizmor", "Analyze (actions)", "dependency-review", "semantic-title"]
+    require_codeql      = true
+    require_sha_pinning = true
+  }
 
-  # Example overrides:
+  # A repository with its own CI. Use ITS job names.
+  # wsprbeacon = {
+  #   required_checks       = ["build", "test"]
+  #   extra_allowed_actions = ["golangci/golangci-lint-action@*"]
+  # }
+
+  # Solo-maintained repo without signed commits:
   # legacy-service = {
-  #   required_checks        = ["build", "test"]
-  #   required_approvals     = 2
+  #   required_approvals     = 0
   #   require_signed_commits = false
   # }
 }

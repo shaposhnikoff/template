@@ -4,11 +4,20 @@ variable "owner" {
 }
 
 variable "repositories" {
-  description = "Existing repositories to harden. Keys are repository names."
+  description = <<-EOT
+    Existing repositories to harden. Keys are repository names.
+    required_checks: job names that run on every pull request in THAT repository
+                     (empty list = no required status checks).
+    require_codeql:  add the CodeQL merge gate; only if the repo already has CodeQL results.
+    require_sha_pinning: only if every action in the repo's workflows is pinned to a full SHA.
+  EOT
   type = map(object({
-    required_checks        = optional(list(string), ["actionlint", "yamllint", "markdownlint", "zizmor", "Analyze (actions)", "dependency-review", "semantic-title"])
+    required_checks        = optional(list(string), [])
     required_approvals     = optional(number, 1)
     require_signed_commits = optional(bool, true)
+    require_codeql         = optional(bool, false)
+    require_sha_pinning    = optional(bool, false)
+    extra_allowed_actions  = optional(list(string), [])
   }))
 }
 

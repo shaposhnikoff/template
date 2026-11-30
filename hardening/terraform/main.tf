@@ -73,12 +73,12 @@ resource "github_actions_repository_permissions" "this" {
   repository           = github_repository.this[each.key].name
   enabled              = true
   allowed_actions      = "selected"
-  sha_pinning_required = true
+  sha_pinning_required = each.value.require_sha_pinning
 
   allowed_actions_config {
     github_owned_allowed = true
     verified_allowed     = true
-    patterns_allowed     = var.allowed_action_patterns
+    patterns_allowed     = distinct(concat(var.allowed_action_patterns, each.value.extra_allowed_actions))
   }
 }
 

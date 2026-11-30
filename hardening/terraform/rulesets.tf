@@ -42,23 +42,29 @@ resource "github_repository_ruleset" "main" {
       allowed_merge_methods             = ["squash"]
     }
 
-    required_status_checks {
-      strict_required_status_checks_policy = true
+    dynamic "required_status_checks" {
+      for_each = length(each.value.required_checks) > 0 ? [1] : []
+      content {
+        strict_required_status_checks_policy = true
 
-      dynamic "required_check" {
-        for_each = toset(each.value.required_checks)
-        content {
-          context        = required_check.value
-          integration_id = local.github_actions_app_id
+        dynamic "required_check" {
+          for_each = toset(each.value.required_checks)
+          content {
+            context        = required_check.value
+            integration_id = local.github_actions_app_id
+          }
         }
       }
     }
 
-    required_code_scanning {
-      required_code_scanning_tool {
-        tool                      = "CodeQL"
-        security_alerts_threshold = "high_or_higher"
-        alerts_threshold          = "errors"
+    dynamic "required_code_scanning" {
+      for_each = each.value.require_codeql ? [1] : []
+      content {
+        required_code_scanning_tool {
+          tool                      = "CodeQL"
+          security_alerts_threshold = "high_or_higher"
+          alerts_threshold          = "errors"
+        }
       }
     }
   }
