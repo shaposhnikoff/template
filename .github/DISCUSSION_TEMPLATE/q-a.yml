@@ -1,0 +1,16 @@
+# Form for the "Q&A" discussion category (slug "q-a").
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried?
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit

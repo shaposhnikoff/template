@@ -1,0 +1,17 @@
+# CODEOWNERS: requested automatically as reviewers on matching PRs.
+# Combined with branch protection / rulesets ("Require review from Code Owners")
+# their approval becomes mandatory. Last matching pattern wins.
+# Docs: https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owner for everything
+*                       @shaposhnikoff
+
+# CI/CD and repository automation
+/.github/workflows/     @shaposhnikoff
+/.github/actions/       @shaposhnikoff
+
+# Community and policy documents
+/.github/*.md           @shaposhnikoff
+
+# Example of a team owner (organisations only):
+# /docs/                @my-org/docs-team

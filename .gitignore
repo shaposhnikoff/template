@@ -1,0 +1,28 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl.bak
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node (markdownlint)
+node_modules/
+
+# Jekyll (GitHub Pages)
+docs/_site/
+docs/.jekyll-cache/

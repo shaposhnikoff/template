@@ -1,0 +1,9 @@
+# Controls the "New issue" chooser.
+blank_issues_enabled: false
+contact_links:
+  - name: Question or usage help
+    url: https://github.com/shaposhnikoff/template/discussions/categories/q-a
+    about: Please ask questions in Discussions, not issues.
+  - name: Security vulnerability
+    url: https://github.com/shaposhnikoff/template/security/advisories/new
+    about: Report vulnerabilities privately. Do not open a public issue.

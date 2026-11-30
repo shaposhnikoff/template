@@ -1,0 +1,15 @@
+# Referenced from .github/workflows/codeql.yml (config-file). Not auto-discovered.
+name: CodeQL config
+
+paths-ignore:
+  - "examples/**"
+  - "**/testdata/**"
+
+# Extra query packs (example)
+# packs:
+#   - codeql/python-queries:codeql-suites/python-security-and-quality.qls
+
+# Silence specific noisy rules (example)
+# query-filters:
+#   - exclude:
+#       id: py/clear-text-logging-sensitive-data

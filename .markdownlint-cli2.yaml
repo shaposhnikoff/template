@@ -1,0 +1,10 @@
+config:
+  default: true
+  MD013: false        # line length: let editors wrap
+  MD033: false        # inline HTML is fine in GitHub Markdown
+  MD041: false        # templates may not start with a heading
+  MD024:
+    siblings_only: true
+ignores:
+  - "node_modules/**"
+  - "docs/_site/**"

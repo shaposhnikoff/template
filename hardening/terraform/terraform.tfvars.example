@@ -1,0 +1,12 @@
+owner = "shaposhnikoff"
+
+repositories = {
+  template = {}
+
+  # Example overrides:
+  # legacy-service = {
+  #   required_checks        = ["build", "test"]
+  #   required_approvals     = 2
+  #   require_signed_commits = false
+  # }
+}

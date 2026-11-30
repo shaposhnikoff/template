@@ -1,0 +1,13 @@
+# Shows a "Sponsor" button on the repository page.
+# Uncomment the platforms you actually use. With everything commented out
+# the button is not shown.
+# Docs: https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/
+#       customizing-your-repository/displaying-a-sponsor-button-in-your-repository
+
+# github: [shaposhnikoff]        # requires a GitHub Sponsors profile
+# patreon: username
+# open_collective: project-name
+# ko_fi: username
+# liberapay: username
+# buy_me_a_coffee: username
+# custom: ["https://example.com/donate"]   # up to 4 URLs

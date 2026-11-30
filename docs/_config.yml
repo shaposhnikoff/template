@@ -1,0 +1,8 @@
+# GitHub Pages (Jekyll) configuration.
+# Enable in Settings → Pages → Source: "Deploy from a branch", branch main, folder /docs.
+title: Repository template
+description: Community health files, templates and a security hardening kit for GitHub repositories.
+theme: jekyll-theme-primer
+markdown: kramdown
+exclude:
+  - "*.sh"

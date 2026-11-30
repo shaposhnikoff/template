@@ -1,0 +1,7 @@
+{
+  "name": "Hardened CI",
+  "description": "Least-privilege CI with SHA-pinned actions, timeouts and concurrency.",
+  "iconName": "octicon shield-check",
+  "categories": ["Continuous integration"],
+  "filePatterns": [".*"]
+}

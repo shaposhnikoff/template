@@ -1,0 +1,21 @@
+# Config for actions/labeler (see .github/workflows/labeler.yml).
+# Not read by GitHub itself; only by the action.
+ci:
+  - changed-files:
+      - any-glob-to-any-file: [".github/workflows/**", ".github/actions/**"]
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ["**/*.md", "docs/**"]
+
+security:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/SECURITY.md"
+          - ".github/VULNERABILITY_REPORT.yml"
+          - ".github/rulesets/**"
+          - "hardening/**"
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file: [".github/dependabot.yml", ".devcontainer/**"]

@@ -1,0 +1,28 @@
+# Pairs with .github/ACCESSIBILITY.md. Deliberately short, text-only and
+# with no required screenshots or disability disclosure.
+name: Accessibility barrier
+description: Something stops you or makes it hard to use the project.
+title: "a11y: "
+labels: ["accessibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You don't need to tell us about any disability. Screenshots and
+        recordings are optional. A plain description is enough.
+  - type: textarea
+    id: barrier
+    attributes:
+      label: What were you trying to do, and what got in the way?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment (optional)
+      description: Assistive technology, browser, OS, input method.
+      placeholder: "NVDA 2026.1, Firefox, Windows 11, keyboard only"
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Did you find a workaround? (optional)

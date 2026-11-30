@@ -1,0 +1,15 @@
+# Discussion category form. The file name must match the category slug
+# (Discussions → category "Ideas" → slug "ideas").
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Describe the idea
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it be useful?

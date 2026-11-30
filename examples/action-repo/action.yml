@@ -1,0 +1,28 @@
+# At the root of a repository this file makes it a GitHub Action and enables
+# "Publish this Action to the GitHub Marketplace" on the release page.
+name: Hello example
+description: Prints a greeting. Minimal composite action example.
+author: Example Org
+branding:
+  icon: shield
+  color: green
+inputs:
+  who:
+    description: Who to greet
+    required: false
+    default: world
+outputs:
+  message:
+    description: The greeting that was printed
+    value: ${{ steps.greet.outputs.message }}
+runs:
+  using: composite
+  steps:
+    - id: greet
+      shell: bash
+      env:
+        WHO: ${{ inputs.who }}
+      run: |
+        message="Hello, ${WHO}!"
+        echo "${message}"
+        echo "message=${message}" >> "$GITHUB_OUTPUT"

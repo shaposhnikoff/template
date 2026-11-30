@@ -1,0 +1,21 @@
+# Normalise line endings
+* text=auto eol=lf
+*.{png,jpg,jpeg,gif,ico,pdf,zip} binary
+
+# --- GitHub Linguist (language stats and diff rendering) ---
+# Collapsed in PR diffs and excluded from language stats
+*.lock                        linguist-generated
+package-lock.json             linguist-generated
+
+# Third-party code: excluded from language stats
+vendor/**                     linguist-vendored
+
+# Documentation: excluded from language stats
+docs/**                       linguist-documentation
+examples/**                   linguist-documentation
+
+# Force a language for files Linguist would misdetect
+*.tftpl                       linguist-language=HCL
+
+# Make HCL count in language stats even though it is "data" by default
+*.tf                          linguist-detectable

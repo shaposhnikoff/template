@@ -1,0 +1,30 @@
+# Prepares the environment for the Copilot coding agent before it starts work.
+# The job MUST be named "copilot-setup-steps"; the file name is fixed too.
+name: Copilot setup steps
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/copilot-setup-steps.yml]
+  pull_request:
+    paths: [.github/workflows/copilot-setup-steps.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install lint tools
+        uses: ./.github/actions/setup-tools  # zizmor: ignore[self-repository] "./" is the widely supported form
+
+      - name: Install actionlint
+        run: pipx install actionlint-py

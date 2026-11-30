@@ -1,0 +1,17 @@
+# Local composite action. Not auto-discovered by GitHub: workflows call it with
+#   uses: ./.github/actions/setup-tools
+name: Setup lint tools
+description: Installs yamllint for repository linting.
+inputs:
+  yamllint-version:
+    description: yamllint version to install
+    required: false
+    default: "1.37.1"
+runs:
+  using: composite
+  steps:
+    - name: Install yamllint
+      shell: bash
+      env:
+        YAMLLINT_VERSION: ${{ inputs.yamllint-version }}
+      run: pipx install "yamllint==${YAMLLINT_VERSION}"

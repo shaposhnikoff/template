@@ -1,0 +1,17 @@
+# Enables the "Cite this repository" button in the repository sidebar.
+# Spec: https://citation-file-format.github.io/
+cff-version: 1.2.0
+message: "If you use this template, please cite it as below."
+title: "GitHub repository template"
+type: software
+authors:
+  - family-names: Shaposhnikov
+    given-names: Maksym
+repository-code: "https://github.com/shaposhnikoff/template"
+license: MIT
+version: 0.1.0
+date-released: 2026-11-30
+keywords:
+  - github
+  - template
+  - community-health
