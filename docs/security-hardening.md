@@ -104,6 +104,7 @@ are required checks:
 | `dependency-review.yml` | `dependency-review` | Blocks new vulnerable or badly licensed dependencies | yes |
 | `pr-title.yml` | `semantic-title` | Conventional Commit PR titles | yes |
 | `scorecard.yml` | — | OpenSSF Scorecard posture report | no (scheduled) |
+| `security-report.yml` | — | Weekly alert report with charts | no (scheduled) |
 | `labeler.yml`, `stale.yml` | — | Housekeeping | no |
 
 For application repositories add `build` and `test` jobs and require them
@@ -136,6 +137,12 @@ Recommendations:
   tfsec, etc.
 - Make the result *blocking* with the ruleset `code_scanning` rule, not by
   failing the workflow.
+- Charts and trends (Security overview) exist only for organisations and
+  enterprises. For personal repositories use
+  [`security-report.yml`](../.github/workflows/security-report.yml): a weekly
+  Job Summary with alerts by severity, tool and rule, a Mermaid pie chart and
+  an 8-week opened-vs-fixed trend, plus CSV/JSON artifacts. Locally:
+  `./hardening/security-report.sh OWNER/REPO [OWNER/REPO…] [--format csv]`.
 
 ## 6. Secret scanning and push protection
 

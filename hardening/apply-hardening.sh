@@ -142,7 +142,7 @@ done <<<"${uses_refs}"
 # Required-check candidates: GitHub Actions check runs on the head commit of
 # the most recent pull request (= checks that really run on PRs). Push-only,
 # scheduled and housekeeping jobs are excluded.
-EXCLUDED_CHECKS='^(Dependabot|label|stale|copilot-setup-steps|Scorecard analysis)$'
+EXCLUDED_CHECKS='^(Dependabot|label|stale|copilot-setup-steps|Scorecard analysis|security-report)$'
 detected_checks=""
 check_source="none"
 last_pr="$(get "repos/${REPO}/pulls?state=all&sort=created&direction=desc&per_page=1" --jq '.[0] | "\(.number) \(.head.sha)"')"

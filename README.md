@@ -11,6 +11,7 @@ all to other repositories.
 
 - Repository security best practices: **[docs/security-hardening.md](docs/security-hardening.md)**
 - Apply the baseline to a repo: [`hardening/`](hardening)
+- Security report with tables and charts: [`hardening/security-report.sh`](hardening/security-report.sh)
 - Files that only work in other repos (org `.github`, profiles, Pages): [`examples/`](examples)
 
 ## Quick start
@@ -88,6 +89,7 @@ Labels referenced by templates must exist in the repository;
 | [`.github/workflows/pr-title.yml`](.github/workflows/pr-title.yml) | Conventional Commit PR titles |
 | [`.github/workflows/labeler.yml`](.github/workflows/labeler.yml) | Labels PRs by path (safe `pull_request_target` example) |
 | [`.github/workflows/stale.yml`](.github/workflows/stale.yml) | Closes inactive issues and PRs |
+| [`.github/workflows/security-report.yml`](.github/workflows/security-report.yml) | Weekly security report with tables and Mermaid charts in the Job Summary |
 | [`.github/workflows/copilot-setup-steps.yml`](.github/workflows/copilot-setup-steps.yml) | Environment for the Copilot coding agent |
 | [`.github/actions/setup-tools/action.yml`](.github/actions/setup-tools/action.yml) | Local composite action (convention, used via `./.github/actions/...`) |
 | [`.github/dependabot.yml`](.github/dependabot.yml) | Dependabot version updates |
